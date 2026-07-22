@@ -26,10 +26,10 @@ export default function Sidebar() {
           onPointerOver={ () => setLibraryColor(lightNormalColor) } 
           onPointerLeave={ () => setLibraryColor(normalColor) }
           className="flex gap-1 cursor-pointer group" 
-          title="Ocultar sua biblioteca"
+          title="Ocultar tu biblioteca"
         >
           <LibraryBig color={libraryColor} />
-          <h1 className="text-zinc-300 group-hover:text-white font-extrabold select-none">Sua Biblioteca</h1>
+          <h1 className="text-zinc-300 group-hover:text-white font-extrabold select-none">Tu Biblioteca</h1>
         </button>
 
         {/* Div que engloba o botão de criar e o botão de mostrar mais */}
@@ -43,7 +43,7 @@ export default function Sidebar() {
             onPointerOver={ () => setShowMoreButtonColor(lightNormalColor) }
             onPointerLeave={ () => setShowMoreButtonColor(normalColor) }
             className="cursor-pointer"
-            title="Mostrar mais">
+            title="Mostrar más">
             <ArrowRight color={showMoreButtonColor} />
           </button>
         </div>

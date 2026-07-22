@@ -28,7 +28,7 @@ export default function CreateButton( {isSidebar}: Props) {
         onClick={ () => setIsCreateButtonClicked(prev => !prev) }
         className={`flex justify-center items-center ${isSidebar ? 'gap-1' : 'gap-2'} ${isSidebar ? 'p-1' : 'p-2'} pr-0 rounded-4xl text-[#cdcdcd] font-bold bg-[#1f1f1f]
           hover:bg-[#2b2b2a] ${!isSidebar && 'hover:pr-14'} ${!isSidebar && isCreateButtonClicked && 'pr-14 bg-[#2b2b2a]'} transition-all cursor-pointer group`}
-        title='Crie uma playlist, pasta ou Jam'
+        title='Crea una playlist, carpeta o Jam'
         type='button'
       >
         <Plus 
@@ -39,7 +39,7 @@ export default function CreateButton( {isSidebar}: Props) {
         />
         <span className={`w-0 text-white
           ${!isSidebar && 'group-hover:opacity-100 group-hover:text-base'} ${!isSidebar && isCreateButtonClicked ? 'opacity-100 text-base' : 'opacity-0 text-[0rem]'} transition`}>
-            Criar
+            Crear
         </span>
       </button>
 
@@ -68,7 +68,7 @@ export default function CreateButton( {isSidebar}: Props) {
 
           <span> {/* Título e descrição */}
             <h1 className='flex items-center gap-2 text-white font-bold'>Playlist</h1>
-            <p className='text-sm text-[var(--normal-color)]'>Crie uma playlist com músicas ou episódios</p>
+            <p className='text-sm text-[var(--normal-color)]'>Crea una playlist con canciones o episodios</p>
           </span>
         </button></li>
 
@@ -95,7 +95,7 @@ export default function CreateButton( {isSidebar}: Props) {
 
           <span> {/* Título e descrição */}
             <h1 className='flex items-center gap-2 text-white font-bold'>Match</h1>
-            <p className='text-sm text-[var(--normal-color)]'>Mistre seu gosto musical com o da galera</p>
+            <p className='text-sm text-[var(--normal-color)]'>Mezcla tu gusto musical con el de tus amigos</p>
           </span>
         </button></li>
 
@@ -116,8 +116,8 @@ export default function CreateButton( {isSidebar}: Props) {
           </div>
 
           <span> {/* Título e descrição */}
-            <h1 className='flex items-center gap-2 text-white font-bold'>Pasta</h1>
-            <p className='text-sm text-[var(--normal-color)]'>Organize suas playlists</p>
+            <h1 className='flex items-center gap-2 text-white font-bold'>Carpeta</h1>
+            <p className='text-sm text-[var(--normal-color)]'>Organiza tus playlists</p>
           </span>
         </button></li>
       </menu>

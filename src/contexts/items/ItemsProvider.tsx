@@ -1,98 +1,56 @@
 import { useState, ReactNode } from "react";
 import { itemsContext, KeyItemsType, Item } from "./ItemsContext";
 import { defaultItemClass } from "../../components/utils/tailwindClasses";
+import { canciones } from "../../data/canciones";
 
+/* Monta os itens da biblioteca a partir do catálogo de canções: um item por artista único
+e um item por álbum único, na ordem em que aparecem no catálogo */
+function buildItemsFromCanciones(): Record<KeyItemsType, Item> {
+  const items: Record<KeyItemsType, Item> = {
+    workFolder: {
+      /* Type sendo Folder será substituído para '15 playlists' no futuro.
+      Só defino como Folder inicialmente para ser mais fácil de visualizar. */
+      type: 'Folder',
+      title: 'Trabajo',
+      author: '',
+      class: defaultItemClass
+    }
+  }
+
+  const seenArtists = new Set<string>()
+  const seenAlbums = new Set<string>()
+
+  canciones.forEach(cancion => {
+    if (!seenArtists.has(cancion.artista)) {
+      seenArtists.add(cancion.artista)
+      items[`artista-${cancion.artista}`] = {
+        type: 'Artista',
+        title: cancion.artista,
+        author: '',
+        image: cancion.imagenArtista ?? cancion.imagen,
+        class: defaultItemClass
+      }
+    }
+
+    if (!seenAlbums.has(cancion.album)) {
+      seenAlbums.add(cancion.album)
+      items[`album-${cancion.album}`] = {
+        type: 'Álbum',
+        title: cancion.album,
+        author: cancion.artista,
+        image: cancion.imagen,
+        class: defaultItemClass
+      }
+    }
+  })
+
+  return items
+}
 
 /* Criando o Provider. Ele será utilizado no App.tsx para deixar todos os descendentes podendo usar o valor do Context */
 export default function ItemsProvider({ children }: { children: ReactNode }) {
   /* Referência que será compartilhada */
-  const [items, setItems] = useState<Record<KeyItemsType, Item>>({
-      workFolder: {
-        /* Type sendo Folder será substituído para '15 playlists' no futuro.
-        Só defino como Folder inicialmente para ser mais fácil de visualizar. */
-        type: 'Folder',
-        title: 'Work',
-        author: '',
-        class: defaultItemClass
-      },
-  
-      programmingDeepFocus: {
-        type: 'Playlist',
-        title: 'Programming 💻 - Deep Focus',
-        author: 'Rickzin',
-        class: defaultItemClass
-      },
-      
-      codingMusic: {
-        type: 'Playlist',
-        title: 'Coding Music 💻 Programming Playlist',
-        author: 'Soave',
-        class: defaultItemClass
-      },
-  
-      purpleCat: {
-        type: 'Playlist',
-        title: 'Purple Cat 💜',
-        author: 'Purple Cat',
-        class: defaultItemClass
-      },
-      
-      lofiCoding: {
-        type: 'Playlist',
-        title: 'Lofi Coding (beats to chill/relax to)',
-        author: 'Retro Jungle',
-        class: defaultItemClass
-      },
-  
-      rainPiano: {
-        type: 'Álbum',
-        title: 'Rain Piano Covers',
-        author: 'goated.',
-        class: defaultItemClass
-      },
-  
-      classicalMusic: {
-        type: 'Playlist',
-        title: 'Música Clássica Relax Study',
-        author: 'Classical Music',
-        class: defaultItemClass
-      },
-  
-      oneheart: {
-        type: 'Artista',
-        title: 'Øneheart',
-        author: '',
-        class: defaultItemClass
-      },
-  
-      reidenshi: {
-        type: 'Artista',
-        title: 'reidenshi',
-        author: '',
-        class: defaultItemClass
-      },
-
-      potsu: {
-        type: 'Artista',
-        title: 'potsu',
-        author: '',
-        class: defaultItemClass
-      },
-  
-      austinFarwell: {
-        type: 'Artista',
-        title: 'Austin Farwell',
-        author: '',
-        class: defaultItemClass
-      },
-  
-      homeConfort: {
-        type: 'Álbum',
-        title: 'homeconfort',
-        author: 'silphia.',
-        class: defaultItemClass
-      }
-    })
+  const [items, setItems] = useState<Record<KeyItemsType, Item>>(buildItemsFromCanciones)
 
   return (
     /* O Provider fornece o valor do Context para todos os componentes descendentes */

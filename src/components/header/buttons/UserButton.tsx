@@ -13,7 +13,7 @@ export default function UserButton() {
       <button 
         onClick={ () => setIsUserButtonClicked(prev => !prev) } 
         className='relative p-3 rounded-4xl bg-[#1f1f1f] hover:scale-105 active:scale-95 active:bg-[#181818] transition z-10 cursor-pointer' 
-        title='Usuário' 
+        title='Usuario'
         type='button'
       >
         <User color='#a1a1a1' size={25} />
@@ -31,7 +31,7 @@ export default function UserButton() {
           onTouchEnd={ () => setIsUserButtonClicked(false) } /* Evento para dispositivos móveis */
           className='flex justify-between items-center w-full h-12 pl-[0.40rem] text-sm text-white hover:bg-[#3e3e3e] group'
         >
-          <h1>Conta</h1>
+          <h1>Cuenta</h1>
           <span> <SquareArrowOutUpRight color={lightNormalColor} size={18} /> </span>
         </button></li>
 
@@ -50,7 +50,7 @@ export default function UserButton() {
           onTouchEnd={ () => setIsUserButtonClicked(false) } /* Evento para dispositivos móveis */
           className='flex justify-between items-center w-full h-12 pl-[0.40rem] text-sm text-white hover:bg-[#3e3e3e] group'
         >
-          <h1 className='group-hover:underline group-active:no-underline'>Faça upgrade para o Premium</h1>
+          <h1 className='group-hover:underline group-active:no-underline'>Mejora a Premium</h1>
           <span> <SquareArrowOutUpRight color={lightNormalColor} size={18} /> </span>
         </button></li>
         
@@ -60,7 +60,7 @@ export default function UserButton() {
           onTouchEnd={ () => setIsUserButtonClicked(false) } /* Evento para dispositivos móveis */
           className='flex justify-between items-center w-full h-12 pl-[0.40rem] text-sm text-white hover:bg-[#3e3e3e] group'
         >
-          <h1 className='group-hover:underline group-active:no-underline'>Suporte</h1>
+          <h1 className='group-hover:underline group-active:no-underline'>Soporte</h1>
           <span> <SquareArrowOutUpRight color={lightNormalColor} size={18} /> </span>
         </button></li>
         
@@ -70,7 +70,7 @@ export default function UserButton() {
           onTouchEnd={ () => setIsUserButtonClicked(false) } /* Evento para dispositivos móveis */
           className='flex justify-between items-center w-full h-12 pl-[0.40rem] text-sm text-white hover:bg-[#3e3e3e] group'
         >
-          <h1 className='group-hover:underline group-active:no-underline'>Baixar</h1>
+          <h1 className='group-hover:underline group-active:no-underline'>Descargar</h1>
           <span> <SquareArrowOutUpRight color={lightNormalColor} size={18} /> </span>
         </button></li>
 
@@ -80,7 +80,7 @@ export default function UserButton() {
           onTouchEnd={ () => setIsUserButtonClicked(false) } /* Evento para dispositivos móveis */
           className='flex items-center w-full h-12 pl-[0.40rem] text-sm text-white hover:bg-[#3e3e3e] group'
         >
-          <h1 className='group-hover:underline group-active:no-underline'>Configurações</h1>
+          <h1 className='group-hover:underline group-active:no-underline'>Configuración</h1>
         </button></li>
 
         {/* Linha horizontal que separa os outros botões do botão de sair */}
@@ -94,7 +94,7 @@ export default function UserButton() {
           onTouchEnd={ () => setIsUserButtonClicked(false) } /* Evento para dispositivos móveis */
           className='flex items-center w-full h-12 pl-[0.40rem] text-sm text-white hover:bg-[#3e3e3e]'
         >
-          <h1>Sair</h1>
+          <h1>Cerrar sesión</h1>
         </button></li>
       </menu>
     </div>

@@ -52,7 +52,7 @@ export default function Filters() {
       isOn: false,
       bg: bgColors.normal,
       text: textColors.normal,
-      title: "Álbuns"
+      title: "Álbumes"
     }
   })
   

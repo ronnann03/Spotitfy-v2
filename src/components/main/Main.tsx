@@ -4,206 +4,52 @@ import { useState } from 'react'
 import CreateMainItems from './utils/CreateMainItems'
 import CreateRecommendations from './utils/CreateRecommendations'
 import CreateArtists from './utils/CreateArtists'
-
-/* Imagens de músicas e playlists mais tocados*/
-import programmingDeepFocus from '@assets/images/songs/programming_deep_focus.webp'
-import melancholySadMix  from '@assets/images/songs/melancholy_sad_mix.webp'
-import programmingAndCodingLofi from '@assets/images/songs/programming_coding_lofi_hiphop.webp'
-import codingMode from '@assets/images/songs/coding_mode.webp'
-import binauralBeats from '@assets/images/songs/40hz_binaural_beats.webp'
-import classicalMusicStudySleep from '@assets/images/songs/classical_music_study_sleep.webp'
-import danielMp3 from '@assets/images/artists/daniel_mp3.webp'
-import jazzVibes from '@assets/images/songs/jazz_vibes.webp'
-
-/* Imagens de recomendações de músicas */
-import dailyMix1 from '@assets/images/recommendations/daily_mix_1.webp'
-import snowfall from '@assets/images/recommendations/snowfall.webp'
-import apathy from '@assets/images/recommendations/apathy.webp'
-import distortedMemories from '@assets/images/recommendations/distorted_memories.webp'
-import firstSnow from '@assets/images/recommendations/first_snow.webp'
-import dreamstate from '@assets/images/recommendations/dreamstate.webp'
-import november8 from '@assets/images/recommendations/november_8.webp'
-import rainInside from '@assets/images/recommendations/rain_inside.webp'
-import youNotTheSame from '@assets/images/recommendations/you_not_the_same.webp'
-import analogueWinter from '@assets/images/recommendations/analogue_winter.webp'
-import snowDream from '@assets/images/recommendations/snow_dream.webp'
-import yourEyes from '@assets/images/recommendations/your_eyes.webp'
-import oneWish from '@assets/images/recommendations/one_wish.webp'
-import schoolRooftop from '@assets/images/recommendations/school_rooftop.webp'
-
-/* Imagens de artistas */
-import oneheart from '@assets/images/artists/oneheart.webp'
-import reidenshi from '@assets/images/artists/reidenshi.webp'
-import antent from '@assets/images/artists/antent.webp'
-import leadwave from '@assets/images/artists/leadwave.webp'
-import aVow from '@assets/images/artists/a_vow.webp'
-import myHeadIsEmpty from '@assets/images/artists/my_head_is_empty.webp'
-import potsu from '@assets/images/artists/potsu.webp'
-import austinFarwell from '@assets/images/artists/austin_farwell.webp'
+import { canciones } from '../../data/canciones'
+import { SHARED_AUDIO_SRC } from '../utils/audio'
 
 
-/* Itens */
+/* Itens (as 8 primeiras canções do catálogo, como "más escuchadas") */
 export type MainItemType = {
   image: string
   title: string
+  author: string
+  audioSrc: string
 }
-const items: Record<string, MainItemType> = {
-  programmingDeepFocus: {
-    image: programmingDeepFocus,
-    title: 'Programming 🖥️ - Deep Focus'
-  },
-  programmingAndCodingLofi: {
-    image: programmingAndCodingLofi,
-    title: 'Programming and Coding Lofi Hip-Hop'
-  },
-  codingMode: {
-    image: codingMode,
-    title: 'Coding Mode'
-  },
-  melancholySadMix: {
-    image: melancholySadMix,
-    title: 'Melancholy Sad Mix'
-  },
-  binauralBeats: {
-    image: binauralBeats,
-    title: '40 Hz Binaural Beats 🧠'
-  },
-  classicalMusicStudySleep: {
-    image: classicalMusicStudySleep,
-    title: 'classical music to study or sleep to'
-  },
-  danielMp3: {
-    image: danielMp3,
-    title: 'daniel.mp3'
-  },
-  jazzVibes: {
-    image: jazzVibes,
-    title: 'Chill Jazz Vibes 🎷 mellow jazz beats & jazzhop'
-  },
-}
+const items: Record<string, MainItemType> = Object.fromEntries(
+  canciones.slice(0, 8).map(cancion => [
+    `cancion-${cancion.id}`,
+    { image: cancion.imagen, title: cancion.titulo, author: cancion.artista, audioSrc: cancion.audioSrc ?? SHARED_AUDIO_SRC }
+  ])
+)
 
-/* Recomendações */
+/* Recomendações (o restante do catálogo) */
 export type RecommendationType = {
   image: string
   title: string
   desc: string
+  audioSrc: string
 }
-const recommendations: Record<string, RecommendationType> = {
-  dailyMix1: {
-    image: dailyMix1,
-    title: '',
-    desc: 'Øneheart, reidenshi, my head is empty e mais'
-  },
-  snowfall: {
-    image: snowfall,
-    title: 'snowfall',
-    desc: 'Øneheart, reidenshi'
-  },
-  apathy: {
-    image: apathy,
-    title: 'apathy',
-    desc: 'Øneheart'
-  },
-  distortedMemories: {
-    image: distortedMemories,
-    title: 'distorted memories',
-    desc: 'Øneheart, reidenshi'
-  },
-  firstSnow: {
-    image: firstSnow,
-    title: 'first snow',
-    desc: 'Antent'
-  },
-  dreamstate: {
-    image: dreamstate,
-    title: 'dreamstate',
-    desc: 'suffershade'
-  },
-  november8: {
-    image: november8,
-    title: 'november 8',
-    desc: 'reidenshi'
-  },
-  rainInside: {
-    image: rainInside,
-    title: 'rain inside',
-    desc: 'Øneheart, Antent'
-  },
-  youNotTheSame: {
-    image: youNotTheSame,
-    title: 'you not the same (deep version)',
-    desc: 'TileKid'
-  },
-  analogueWinter: {
-    image: analogueWinter,
-    title: 'analogue winter',
-    desc: '.diedlonely'
-  },
-  snowDream: {
-    image: snowDream,
-    title: 'snow dream',
-    desc: 'Imnl'
-  },
-  yourEyes: {
-    image: yourEyes,
-    title: 'Your Eyes',
-    desc: 'Antent'
-  },
-  oneWish: {
-    image: oneWish,
-    title: 'one wish',
-    desc: 'Unnholy'
-  },
-  schoolRooftop: {
-    image: schoolRooftop,
-    title: 'School Rooftop',
-    desc: 'Hisohkah'
-  },
-}
+const recommendations: Record<string, RecommendationType> = Object.fromEntries(
+  canciones.slice(8).map(cancion => [
+    `cancion-${cancion.id}`,
+    { image: cancion.imagen, title: cancion.titulo, desc: `${cancion.artista} • ${cancion.genero}`, audioSrc: cancion.audioSrc ?? SHARED_AUDIO_SRC }
+  ])
+)
 
-/* Artistas Favoritos */
+/* Artistas favoritos (únicos, na ordem em que aparecem no catálogo) */
 export type ArtistType = {
   image: string
   title: string
+  audioSrc: string
 }
-const artists: Record<string, ArtistType> = {
-  oneheart: {
-    image: oneheart,
-    title: 'Øneheart'
-  },
-  reidenshi: {
-    image: reidenshi,
-    title: 'reidenshi'
-  },
-  antent: {
-    image: antent,
-    title: 'Antent'
-  },
-  leadwave: {
-    image: leadwave,
-    title: 'leadwave'
-  },
-  danielMp3: {
-    image: danielMp3,
-    title: 'daniel.mp3'
-  },
-  aVow: {
-    image: aVow,
-    title: 'a vow'
-  },
-  myHeadIsEmpty: {
-    image: myHeadIsEmpty,
-    title: 'my head is empty'
-  },
-  potsu: {
-    image: potsu,
-    title: 'potsu'
-  },
-  austinFarwell: {
-    image: austinFarwell,
-    title: 'Austin Farwell'
-  },
-}
+const artists: Record<string, ArtistType> = Object.fromEntries(
+  canciones
+    .filter((cancion, index) => canciones.findIndex(c => c.artista === cancion.artista) === index)
+    .map(cancion => [
+      `artista-${cancion.artista}`,
+      { image: cancion.imagenArtista ?? cancion.imagen, title: cancion.artista, audioSrc: cancion.audioSrc ?? SHARED_AUDIO_SRC }
+    ])
+)
 
 /* Pegando a hora atual para mostrar a saudação para o usuário */
 const data = new Date()
@@ -228,8 +74,8 @@ export default function Main() {
       className={mainClasses}
     >
 
-      {/* Parte dos itens, mostrando as playlists mais tocadas e os artistas mais ouvidos */}
-      <h1 className='mb-3 text-xl font-bold text-zinc-300'>Playlists e artistas mais ouvidos</h1>
+      {/* Parte dos itens, mostrando as canções mais tocadas */}
+      <h1 className='mb-3 text-xl font-bold text-zinc-300'>Canciones más escuchadas</h1>
       <section className="grid grid-cols-4 grid-rows-2 gap-3 flex-wrap w-full text-md text-zinc-300 font-bold">
         <CreateMainItems items={items} />
       </section>
@@ -237,7 +83,7 @@ export default function Main() {
       {/* Parte das recomendações de músicas */}
       <section className='mt-10'>
         <h1 className='text-2xl font-bold text-zinc-300'>
-          {hours >= 0 && hours < 4 ? 'Boa madrugada, usuário!' : hours < 12 ? 'Bom dia, usuário!' : hours >= 12 && hours < 18 ? 'Boa tarde, usuário!' : 'Boa noite, usuário!'}
+          {hours >= 0 && hours < 4 ? '¡Buena madrugada, usuario!' : hours < 12 ? '¡Buenos días, usuario!' : hours >= 12 && hours < 18 ? '¡Buenas tardes, usuario!' : '¡Buenas noches, usuario!'}
         </h1>
 
         <div 
@@ -251,7 +97,7 @@ export default function Main() {
 
       {/* Parte dos artistas favoritos */}
       <section className='mt-8'>
-        <h1 className='text-2xl text-zinc-300 font-bold'>Seus artistas favoritos</h1>
+        <h1 className='text-2xl text-zinc-300 font-bold'>Tus artistas favoritos</h1>
 
         <div 
           onPointerOver={ () => setArtistsClasses(artistsDefaultClasses + ' artists-is-hovering') }

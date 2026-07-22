@@ -19,12 +19,12 @@ export default function Header() {
   return (
     <header className='flex justify-between items-center sticky w-screen p-2'>
 
-      {/* Ícone do queirozz.fm no canto superior esquerdo */}
+      {/* Ícone do rowa.fm no canto superior esquerdo */}
       <a className='sm:inline relative right-[0.4rem] cursor-pointer z-10 select-none' href="https://github.com/queirozz8/queirozz.fm" target='_blank'>
         <svg width="200" height="40" viewBox="0 0 280 60" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect width="280" height="60" rx="10" fill="#0F0F0F"/>
           <path d="M20 30C22 24 24 24 26 30C28 36 30 36 32 30C34 24 36 24 38 30C40 36 42 36 44 30C46 24 48 24 50 30" stroke="#8F00FF" strokeWidth="2" strokeLinecap="round"/>
-          <text x="60" y="38" fill="white" fontFamily="Fira Code, monospace" fontSize="21">queirozz.fm</text>
+          <text x="60" y="38" fill="white" fontFamily="Fira Code, monospace" fontSize="21">rowa.fm</text>
         </svg>
       </a>
 
@@ -38,7 +38,7 @@ export default function Header() {
           onClick={ () => setColorHouseButton(normalColor) }
           onPointerLeave={ () => setColorHouseButton(normalColor) }
           className='p-3 rounded-4xl bg-[#1f1f1f] hover:bg-[var(--bg-color)] hover:scale-105 active:scale-95 active:bg-[#1c1c1c] transition cursor-pointer' 
-          title='Início'
+          title='Inicio'
           type='button'
         > 
           <House color={colorHouseButton} /> 
@@ -49,7 +49,7 @@ export default function Header() {
           onPointerOver={ () => setColorSearchButton(lightNormalColor) } 
           onPointerLeave={ () => setColorSearchButton(normalColor) } 
           className='relative left-4 w-0 cursor-pointer' 
-          title='Buscar' 
+          title='Buscar'
           htmlFor="search-music"
         > 
           <Search color={colorSearchButton} />
@@ -61,7 +61,7 @@ export default function Header() {
           value={inputValue}
           className='w-[27.1rem] h-12 p-3 pt-3 pr-24 pl-12 border border-[#1f1f1f] rounded-3xl text-zinc-100 bg-[#1f1f1f]
           placeholder:text-[#b3b3b3] duration-500 [&:hover,&:focus]:bg-[#2b2b2a] [&:hover,&:focus]:border-[#3d3c3d] transition-all placeholder:select-none'
-          placeholder="O que você quer ouvir?"
+          placeholder="¿Qué quieres escuchar?"
           type="text" 
           id="search-music" 
         />
@@ -113,7 +113,7 @@ export default function Header() {
             hover:scale-105 active:scale-95 active:bg-[#c6c6c7] transition cursor-pointer [word-spacing:-0.125rem] select-none' 
             type='button'
           >
-            Ver planos Premium
+            Ver planes Premium
           </button>
 
           {/* Botão/Link de "Instalar aplicativo" */}
@@ -127,7 +127,7 @@ export default function Header() {
             href='#'
           >
             <span> <CircleArrowDown color={colorInstallButton} size={17} /> </span>
-            <span>Instalar aplicativo</span>
+            <span>Instalar aplicación</span>
           </a>
         </nav>
 
@@ -138,7 +138,7 @@ export default function Header() {
           onPointerDown={ () => setColorBellButton(clickedColor) }
           onPointerLeave={ () => setColorBellButton(normalColor) } 
           className='hidden sm:flex justify-center items-center hover:scale-105 transition z-10 cursor-pointer' 
-          title='Novidades'
+          title='Novedades'
         >
           <Bell color={colorBellButton} size={18} />
         </button>

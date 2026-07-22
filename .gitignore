@@ -25,3 +25,7 @@ dist-ssr
 
 # Vite
 .vite
+
+# Audio de canciones con derechos de autor (quedan solo en local, no se suben al repositorio)
+public/songs/*.mp3
+!public/songs/as_the_light_fades.mp3

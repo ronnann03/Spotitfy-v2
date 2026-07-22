@@ -46,7 +46,7 @@ export default function SearchInput() {
         placeholder:text-sm placeholder:text-zinc-300 transition-all focus:outline-none focus:ring-0 placeholder:select-none`}
         ref={inputRef}
         type="text"
-        placeholder="Buscar em Sua Biblioteca"
+        placeholder="Buscar en Tu Biblioteca"
         id="search-items"
       />
 
@@ -68,7 +68,7 @@ export default function SearchInput() {
         className={`flex justify-center items-center gap-2 relative ${searchIsOn ? 'right-[1.90rem]' : 'right-[6.5rem]'} w-fit text-[var(--normal-color)]
         hover:text-white hover:scale-105 active:scale-95 active:text-[#7a7a7a] transition-transform cursor-pointer`}
       >
-        <p className={`${searchIsOn ? 'hidden' : 'inline'} select-none`}>Recentes</p>
+        <p className={`${searchIsOn ? 'hidden' : 'inline'} select-none`}>Recientes</p>
         <List color={colorOrderButton} size={20} />
       </div>
     </div>
